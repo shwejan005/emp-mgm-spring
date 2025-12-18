@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+	
+	<head>
+	    <title>Employee Register</title>
+	</head>
+	
+	<body>
+	    <h1>Employee Register Page</h1>
+	
+	    <p th:text="${error}"></p>
+	
+	    <form th:action="@{/register}" th:object="${emp}" method="post">
+			
+	        Name :
+	        <input type="text" th:field="*{name}" name="name" required />
+	        <br /><br />
+	
+	        Email :
+	        <input type="email" name="email" th:field="*{email}" required />
+	        <br /><br />
+	
+	        Password :
+	        <input type="password" name="password" th:field="*{password}" />
+	        <br /><br />
+	
+	        Designation :
+	        <input type="text" name="des" th:field="*{des}" />
+	        <br /><br />
+	
+	        Salary :
+	        <input type="number" name="salary" step="0.01" th:field="*{salary}" />
+	        <br /><br />
+	
+	        <button type="submit">
+	            Register
+	        </button>
+	
+	    </form>
+	
+	    <br /><br />
+	
+	    Already registered? <a href="/">Login here</a>
+	</body>
+	
+</html>
